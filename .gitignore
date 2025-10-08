@@ -1,0 +1,12 @@
+# Directorios de datos y respaldos locales de n8n
+n8n_data/
+n8n_data_backup/
+
+# Archivos temporales del sistema/editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Variables de entorno locales (si llegaran a crearse)
+.env

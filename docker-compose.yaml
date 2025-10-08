@@ -1,0 +1,20 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest   # fija versión; luego actualizas subiéndola aquí
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: "cambia-esto-por-una-clave-larga-y-segura"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: true
+      N8N_USER_FOLDER: "/home/node"
+      GENERIC_TIMEZONE: "America/Santiago"
+      N8N_BINARY_DATA_MODE: "filesystem"
+      N8N_BINARY_DATA_STORAGE_PATH: "/home/node/.n8n/binary_data"
+    volumes:
+      # Linux/macOS (bash/zsh): la ruta relativa funciona como está
+      - ./n8n_data:/home/node/.n8n
+      # Windows PowerShell/CMD: usa una ruta absoluta (se aceptan slash /)
+      # - ${USERPROFILE}/n8n_data:/home/node/.n8n
+      # Windows Git Bash o WSL: convierte la ruta a formato /c/Users/...
+      # - /c/Users/TuUsuario/n8n_data:/home/node/.n8n
+    restart: unless-stopped
